@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#0C5F3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PoultryCloud" />
+  <title>PoultryCloud - Premium Investment Platform</title>
+  <meta name="description" content="PoultryCloud: Premium agricultural investment marketplace. Invest in groundnut & poultry projects. Track returns, manage wallet, secure Mobile Money payments." />
+  <meta name="keywords" content="agriculture, investment, groundnut, poultry, marketplace, mobile money, Africa" />
+  <meta property="og:title" content="PoultryCloud - Investment Platform" />
+  <meta property="og:description" content="Invest in agricultural projects with PoultryCloud" />
+  <meta property="og:type" content="website" />
+  
+  <style>
+    /* ===== MODERN DESIGN SYSTEM ===== */
+    :root {
+      --primary: #0C5F3D;
+      --primary-light: #1a7d52;
+      --primary-dark: #073a27;
+      --secondary: #154EC1;
+      --secondary-light: #2563eb;
+      --secondary-dark: #0c3a8a;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-tertiary: #e2e8f0;
+      --card-bg: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --border-color-dark: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --max-width: 480px;
+      --spacing-unit: 8px;
+    }
+
+    /* ===== RESET & BASE STYLES ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Inter', 'Roboto', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 100px;
+    }
+
+    /* ===== CONTAINER & LAYOUT ===== */
+    .app {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .container:active {
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: var(--shadow-lg);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .brand-text .tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .user-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+    }
+
+    .user-status.premium {
+      background: linear-gradient(135deg, #fff8e7, #fef3c7);
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 13px;
+      opacity: 0.95;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 900;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.98);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--border-color);
+      width: 100%;
+    }
+
+    .btn-ghost:active:not(:disabled) {
+      background: var(--bg-secondary);
+      border-color: var(--border-color-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      font-size: 12px;
+      width: auto;
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* ===== FORMS ===== */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .form-group .help-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--card-bg);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(12, 95, 61, 0.1);
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 4px 0 0 0;
+    }
+
+    .section-badge {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-badge.active {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .section-badge.pending {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    /* ===== CARDS & ITEMS ===== */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    .card:active {
+      border-color: var(--border-color-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .card-badge.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .card-badge.warning {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .card-badge.danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .card-content {
+      margin-bottom: 12px;
+    }
+
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bg-secondary);
+    }
+
+    .card-row:last-child {
+      border-bottom: none;
+    }
+
+    .card-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ===== PROJECT CARD ===== */
+    .project-card {
+      background: linear-gradient(135deg, var(--card-bg), var(--bg-secondary));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .project-card:active {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: var(--radius-md);
+      font-size: 20px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .project-info {
+      flex: 1;
+      margin-left: 12px;
+    }
+
+    .project-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .project-owner {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .project-yield {
+      text-align: right;
+    }
+
+    .project-yield-pct {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--success);
+      line-height: 1;
+    }
+
+    .project-yield-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .project-progress {
+      height: 6px;
+      background: var(--bg-tertiary);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .project-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .project-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-stat {
+      background: var(--bg-secondary);
+      padding: 10px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .project-stat-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .project-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== WALLET SECTION ===== */
+    .wallet-display {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .wallet-label {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .wallet-balance {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .wallet-action-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .wallet-action-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ===== TRANSACTION LIST ===== */
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      background: var(--card-bg);
+    }
+
+    .transaction-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      border-radius: 50%;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .transaction-details h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .transaction-details p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+    }
+
+    .transaction-amount {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .transaction-amount.positive {
+      color: var(--success);
+    }
+
+    .transaction-amount.negative {
+      color: var(--text-primary);
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notification {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--primary);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .notification.info {
+      border-left-color: var(--info);
+    }
+
+    .notification.success {
+      border-left-color: var(--success);
+    }
+
+    .notification.warning {
+      border-left-color: var(--warning);
+    }
+
+    .notification.error {
+      border-left-color: var(--danger);
+    }
+
+    .notification-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .notification-message {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 4px 0 0 0;
+    }
+
+    .notification-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== MODALS & OVERLAYS ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      padding: 20px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      margin-bottom: 16px;
+    }
+
+    .modal-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ===== BOTTOM NAVIGATION ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+      z-index: 100;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      flex: 1;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      font-size: 24px;
+    }
+
+    /* ===== SEARCH & FILTERS ===== */
+    .search-container {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      grid-column: 1;
+    }
+
+    .filter-select {
+      grid-column: 2;
+    }
+
+    /* ===== BADGES & LABELS ===== */
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-primary {
+      background: rgba(12, 95, 61, 0.15);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+    }
+
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    /* ===== ALERTS ===== */
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      font-size: 13px;
+      border-left: 4px solid;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      border-left-color: var(--info);
+      color: #0c2340;
+    }
+
+    .alert-success {
+      background: #f0fdf4;
+      border-left-color: var(--success);
+      color: #022c0d;
+    }
+
+    .alert-warning {
+      background: #fffbeb;
+      border-left-color: var(--warning);
+      color: #331d00;
+    }
+
+    .alert-danger {
+      background: #fef2f2;
+      border-left-color: var(--danger);
+      color: #3f0000;
+    }
+
+    /* ===== LOADING & STATES ===== */
+    .loading {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--bg-tertiary);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .empty-state-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 8px 0 0 0;
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .hidden { display: none !important; }
+    .visible { display: block !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-center { align-items: center; justify-content: center; }
+    .gap-sm { gap: 8px; }
+    .gap-md { gap: 12px; }
+    .gap-lg { gap: 16px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); }
+    .text-primary { color: var(--text-primary); }
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .text-sm { font-size: 12px; }
+    .text-md { font-size: 14px; }
+    .text-lg { font-size: 16px; }
+
+    /* ===== ACCESSIBILITY ===== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== DARK MODE (optional future enhancement) ===== */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --bg-tertiary: #334155;
+        --card-bg: #1a202c;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border-color: #334155;
+        --border-color-dark: #475569;
+      }
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (min-width: 600px) {
+      :root {
+        --max-width: 600px;
+      }
+
+      .app {
+        padding: 20px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+
+      .project-stats {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .modal-content {
+        border-radius: var(--radius-xl);
+        max-width: 600px;
+        margin: auto;
+        max-height: 80vh;
+      }
+
+      .modal-overlay {
+        align-items: center;
+      }
+    }
+
+    @media (hover: hover) {
+      .btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .card:hover {
+        border-color: var(--border-color-dark);
+        transform: translateY(-1px);
+      }
+
+      .project-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .nav-item:hover {
+        color: var(--primary);
+      }
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      body {
+        padding-bottom: 0;
+      }
+
+      .bottom-nav,
+      .btn,
+      .modal-overlay {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app" role="application" aria-label="PoultryCloud Investment Platform">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">🌾</div>
+        <div class="brand-text">
+          <h1>PoultryCloud</h1>
+          <span class="tagline">Premium Agricultural Investments</span>
+        </div>
+      </div>
+      <div class="user-status" id="userStatus">Guest User</div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-content">
+        <h2 id="heroTitle">🚀 Invest Smarter Today</h2>
+        <p>Access premium groundnut & poultry investment opportunities with real-time returns tracking.</p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="statProjects">0</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statInvestors">0</span>
+            <span class="stat-label">Investors</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statYield">0%</span>
+            <span class="stat-label">Avg Yield</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statInvested">₵0</span>
+            <span class="stat-label">Invested</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-small" id="btnLoadDemo" style="width: 100%;">Load Demo Data</button>
+          <button class="btn btn-ghost btn-small" id="btnRegister" style="width: 100%;">Register</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET SECTION -->
+    <section class="container" aria-labelledby="walletTitle">
+      <div class="section-header">
+        <div>
+          <h3 id="walletTitle" class="section-title">💳 Wallet Balance</h3>
+          <p class="section-subtitle">Manage your funds securely</p>
+        </div>
+      </div>
+      <div class="wallet-display">
+        <div class="wallet-label">Total Balance</div>
+        <div class="wallet-balance" id="walletBalance">₵0.00</div>
+        <div class="wallet-actions">
+          <button class="wallet-action-btn" id="btnDeposit">Deposit</button>
+          <button class="wallet-action-btn" id="btnWithdraw">Withdraw</button>
+        </div>
+      </div>
+      <div class="section-subtitle mt-12">Recent Activity</div>
+      <div id="txList" class="mt-8" aria-live="polite"></div>
+    </section>
+
+    <!-- MARKETPLACE SECTION -->
+    <section class="container" aria-labelledby="marketplaceTitle">
+      <div class="section-header">
+        <div>
+          <h3 id="marketplaceTitle" class="section-title">🛒 Investment Marketplace</h3>
+          <p class="section-subtitle">Discover premium projects</p>
+        </div>
+        <span class="section-badge" id="projectCount">0</span>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" class="input search-input" placeholder="Search projects..." aria-label="Search projects">
+        <select id="filterSelect" class="input filter-select" aria-label="Filter projects">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="featured">Featured</option>
+          <option value="high-yield">High Yield</option>
+        </select>
+      </div>
+
+      <div id="projectsList" aria-live="polite" aria-label="Projects list"></div>
+    </section>
+
+    <!-- INVESTMENTS SECTION -->
+    <section class="container" aria-labelledby="investmentsTitle">
+      <div class="section-header">
+        <div>
+          <h3 id="investmentsTitle" class="section-title">📈 My Investments</h3>
+          <p class="section-subtitle">Track your portfolio performance</p>
+        </div>
+        <span class="section-badge" id="investmentCount">0</span>
+      </div>
+      <div id="investmentsList" aria-live="polite" aria-label="Investments list"></div>
+    </section>
+
+    <!-- NOTIFICATIONS SECTION -->
+    <section class="container" aria-labelledby="notificationsTitle">
+      <div class="section-header">
+        <div>
+          <h3 id="notificationsTitle" class="section-title">🔔 Notifications</h3>
+          <p class="section-subtitle">Stay updated</p>
+        </div>
+        <span class="section-badge" id="notifCount">0</span>
+      </div>
+      <div id="notificationsList" aria-live="polite" aria-label="Notifications list"></div>
+      <div class="gap-sm mt-12" style="display: grid; grid-template-columns: 1fr 1fr;">
+        <button class="btn btn-ghost btn-small" id="btnClearNotifs">Clear All</button>
+        <button class="btn btn-ghost btn-small" id="btnExportData">Export</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS SECTION -->
+    <section class="container" aria-labelledby="settingsTitle">
+      <div class="section-header">
+        <div>
+          <h3 id="settingsTitle" class="section-title">⚙️ Account Settings</h3>
+          <p class="section-subtitle">Manage your account</p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="accountEmail">Email Address</label>
+        <input type="email" id="accountEmail" placeholder="your@email.com" disabled>
+      </div>
+      <div class="form-group">
+        <label for="accountRole">Account Type</label>
+        <input type="text" id="accountRole" placeholder="User" disabled>
+      </div>
+      <div class="gap-sm" style="display: grid; grid-template-columns: 1fr 1fr;">
+        <button class="btn btn-ghost btn-small" id="btnEditProfile">Edit Profile</button>
+        <button class="btn btn-danger btn-small" id="btnSignOut">Sign Out</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="bottom-nav" role="navigation" aria-label="Primary navigation">
+    <button class="nav-item active" id="navHome" title="Home">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" id="navMarket" title="Marketplace">
+      <span class="nav-icon">🛒</span>
+      <span>Market</span>
+    </button>
+    <button class="nav-item" id="navInvest" title="Investments">
+      <span class="nav-icon">📈</span>
+      <span>Portfolio</span>
+    </button>
+    <button class="nav-item" id="navWallet" title="Wallet">
+      <span class="nav-icon">💳</span>
+      <span>Wallet</span>
+    </button>
+    <button class="nav-item" id="navMore" title="More">
+      <span class="nav-icon">⋯</span>
+      <span>More</span>
+    </button>
+  </footer>
+
+  <!-- MODALS -->
+  <div id="modal" class="modal-overlay" aria-hidden="true" role="dialog"></div>
+
+  <script>
+    // ===== POULTRYCLOUD APP - COMPLETE PROFESSIONAL VERSION =====
+    (function() {
+      'use strict';
+
+      // ===== CONFIGURATION =====
+      const CONFIG = {
+        APP_NAME: 'PoultryCloud',
+        PAYMENT_PHONE: '+233598206843',
+        PAYMENT_ACCOUNT: 'Mawuko Tsisah',
+        SUPPORT_EMAIL: 'lvllord45@gmail.com',
+        DB_NAME: 'poultrycloud_v2',
+        DB_VERSION: 1,
+        SESSION_DURATION: 7 * 24 * 60 * 60 * 1000,
+        DEMO_MODE: true
+      };
+
+      // ===== UTILITIES =====
+      const DOM = {
+        q: (s, ctx = document) => ctx.querySelector(s),
+        qa: (s, ctx = document) => Array.from(ctx.querySelectorAll(s)),
+        id: (id) => document.getElementById(id),
+        create: (tag, props = {}) => {
+          const el = document.createElement(tag);
+          Object.assign(el, props);
+          return el;
+        }
+      };
+
+      const Utils = {
+        uid: (prefix = '') => prefix + Math.random().toString(36).slice(2, 11),
+        now: () => new Date().toISOString(),
+        money: (v) => '₵' + Number(v || 0).toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        percent: (v) => Number(v || 0).toFixed(1) + '%',
+        date: (d) => new Date(d).toLocaleDateString('en-GH'),
+        time: (d) => new Date(d).toLocaleTimeString('en-GH', { hour: '2-digit', minute: '2-digit' }),
+        clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
+        delay: (ms) => new Promise(r => setTimeout(r, ms)),
+        random: (min = 0, max = 1) => Math.random() * (max - min) + min,
+        formatPhone: (p) => p.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')
+      };
+
+      // ===== INDEXED DB WRAPPER =====
+      class Database {
+        constructor() {
+          this.stores = ['users', 'projects', 'investments', 'transactions', 'notifications', 'settings'];
+        }
+
+        async open() {
+          return new Promise((resolve, reject) => {
+            const req = indexedDB.open(CONFIG.DB_NAME, CONFIG.DB_VERSION);
+            
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              this.stores.forEach(store => {
+                if (!db.objectStoreNames.contains(store)) {
+                  const opts = store === 'settings' ? { keyPath: 'key' } : { keyPath: 'id' };
+                  const os = db.createObjectStore(store, opts);
+                  if (store === 'users') os.createIndex('email', 'email', { unique: true });
+                  if (store === 'projects') {
+                    os.createIndex('ownerId', 'ownerId');
+                    os.createIndex('active', 'active');
+                  }
+                  if (store === 'investments') os.createIndex('userId', 'userId');
+                  if (store === 'transactions') os.createIndex('userId', 'userId');
+                  if (store === 'notifications') os.createIndex('userId', 'userId');
+                }
+              });
+            };
+
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async tx(store, mode = 'readonly') {
+          const db = await this.open();
+          return db.transaction(store, mode).objectStore(store);
+        }
+
+        async put(store, value) {
+          const os = await this.tx(store, 'readwrite');
+          return new Promise((res, rej) => {
+            const req = os.put(value);
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          });
+        }
+
+        async get(store, key) {
+          const os = await this.tx(store, 'readonly');
+          return new Promise((res, rej) => {
+            const req = os.get(key);
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          });
+        }
+
+        async all(store) {
+          const os = await this.tx(store, 'readonly');
+          return new Promise((res, rej) => {
+            const req = os.getAll();
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          });
+        }
+
+        async find(store, index, value) {
+          const os = await this.tx(store, 'readonly');
+          return new Promise((res, rej) => {
+            const req = os.index(index).get(value);
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          });
+        }
+
+        async remove(store, key) {
+          const os = await this.tx(store, 'readwrite');
+          return new Promise((res, rej) => {
+            const req = os.delete(key);
+            req.onsuccess = () => res(true);
+            req.onerror = () => rej(req.error);
+          });
+        }
+
+        async clear(store) {
+          const os = await this.tx(store, 'readwrite');
+          return new Promise((res, rej) => {
+            const req = os.clear();
+            req.onsuccess = () => res(true);
+            req.onerror = () => rej(req.error);
+          });
+        }
+      }
+
+      // ===== AUTHENTICATION =====
+      class Auth {
+        constructor(db) {
+          this.db = db;
+        }
+
+        async hash(text, salt) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(text + salt);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hashBuffer))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+        }
+
+        async register(email, password, fullName = '') {
+          const existing = await this.db.find('users', 'email', email.toLowerCase());
+          if (existing) throw new Error('Email already registered');
+
+          const id = Utils.uid('u_');
+          const hash = await this.hash(password, id);
+          const user = {
+            id,
+            email: email.toLowerCase(),
+            fullName: fullName || email.split('@')[0],
+            hash,
+            verified: false,
+            role: 'user',
+            wallet: 0,
+            createdAt: Utils.now()
+          };
+
+          await this.db.put('users', user);
+          return user;
+        }
+
+        async signin(email, password) {
+          const user = await this.db.find('users', 'email', email.toLowerCase());
+          if (!user) throw new Error('Account not found');
+
+          const hash = await this.hash(password, user.id);
+          if (hash !== user.hash) throw new Error('Invalid credentials');
+          if (!user.verified) throw new Error('Email not verified');
+
+          const token = Utils.uid('tok_') + '.' + btoa(email).slice(0, 12);
+          const session = {
+            userId: user.id,
+            email: user.email,
+            fullName: user.fullName,
+            token,
+            expiresAt: Date.now() + CONFIG.SESSION_DURATION
+          };
+
+          await this.db.put('settings', { key: 'session', value: session });
+          return session;
+        }
+
+        async getSession() {
+          const setting = await this.db.get('settings', 'session');
+          if (!setting || !setting.value) return null;
+          const session = setting.value;
+          if (session.expiresAt < Date.now()) {
+            await this.db.remove('settings', 'session');
+            return null;
+          }
+          return session;
+        }
+
+        async getCurrentUser() {
+          const session = await this.getSession();
+          if (!session) return null;
+          return this.db.get('users', session.userId);
+        }
+
+        async signout() {
+          await this.db.remove('settings', 'session');
+        }
+
+        async verify(email) {
+          const user = await this.db.find('users', 'email', email.toLowerCase());
+          if (!user) throw new Error('User not found');
+          user.verified = true;
+          user.verifiedAt = Utils.now();
+          await this.db.put('users', user);
+          return user;
+        }
+      }
+
+      // ===== PROJECT SERVICE =====
+      class ProjectService {
+        constructor(db) {
+          this.db = db;
+        }
+
+        async create(data) {
+          const project = {
+            id: Utils.uid('p_'),
+            title: data.title,
+            description: data.description || '',
+            icon: data.icon || '🌾',
+            category: data.category || 'agriculture',
+            ownerId: data.ownerId,
+            target: Number(data.target || 50000),
+            invested: Number(data.invested || 0),
+            baseReturnPct: Number(data.baseReturnPct || 12),
+            minInvestment: Number(data.minInvestment || 100),
+            duration: Number(data.duration || 12),
+            active: true,
+            featured: Boolean(data.featured),
+            createdAt: Utils.now()
+          };
+
+          await this.db.put('projects', project);
+          return project;
+        }
+
+        async list(filters = {}) {
+          let projects = await this.db.all('projects');
+
+          if (filters.search) {
+            const term = filters.search.toLowerCase();
+            projects = projects.filter(p =>
+              p.title.toLowerCase().includes(term) ||
+              p.description.toLowerCase().includes(term)
+            );
+          }
+
+          if (filters.active) projects = projects.filter(p => p.active);
+          if (filters.featured) projects = projects.filter(p => p.featured);
+          if (filters.category) projects = projects.filter(p => p.category === filters.category);
+
+          if (filters.sort === 'yield-high') {
+            projects.sort((a, b) => b.baseReturnPct - a.baseReturnPct);
+          } else if (filters.sort === 'yield-low') {
+            projects.sort((a, b) => a.baseReturnPct - b.baseReturnPct);
+          } else if (filters.sort === 'progress') {
+            projects.sort((a, b) => (b.invested / b.target) - (a.invested / a.target));
+          } else {
+            projects.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          }
+
+          return projects;
+        }
+
+        async getProgress(projectId) {
+          const project = await this.db.get('projects', projectId);
+          return project ? (project.invested / project.target) * 100 : 0;
+        }
+
+        async getDaysLeft(projectId) {
+          const project = await this.db.get('projects', projectId);
+          if (!project) return 0;
+          const created = new Date(project.createdAt);
+          const duration = project.duration * 30 * 24 * 60 * 60 * 1000;
+          const end = created.getTime() + duration;
+          const days = Math.ceil((end - Date.now()) / (24 * 60 * 60 * 1000));
+          return Math.max(0, days);
+        }
+      }
+
+      // ===== INVESTMENT SERVICE =====
+      class InvestmentService {
+        constructor(db, projectService) {
+          this.db = db;
+          this.projectService = projectService;
+        }
+
+        async invest(userId, projectId, amount) {
+          const user = await this.db.get('users', userId);
+          const project = await this.db.get('projects', projectId);
+
+          if (!user || !project) throw new Error('Invalid user or project');
+          if (user.wallet < amount) throw new Error('Insufficient funds');
+          if (amount < project.minInvestment) throw new Error('Below minimum investment');
+          if (!project.active) throw new Error('Project not active');
+
+          user.wallet -= amount;
+          await this.db.put('users', user);
+
+          project.invested += amount;
+          await this.db.put('projects', project);
+
+          const investment = {
+            id: Utils.uid('i_'),
+            userId,
+            projectId,
+            amount,
+            returnPct: project.baseReturnPct,
+            createdAt: Utils.now(),
+            status: 'active'
+          };
+
+          await this.db.put('investments', investment);
+
+          await this.createTransaction(userId, -amount, 'investment', projectId, `Invested in ${project.title}`);
+          await this.createNotification(userId, '✅ Investment successful', `You invested ${Utils.money(amount)} in ${project.title}`);
+
+          return investment;
+        }
+
+        async getUserInvestments(userId) {
+          const investments = await this.db.all('investments');
+          return investments.filter(i => i.userId === userId && i.status === 'active');
+        }
+
+        async calculateReturns(investment) {
+          const now = Date.now();
+          const createdAt = new Date(investment.createdAt).getTime();
+          const monthsPassed = (now - createdAt) / (30 * 24 * 60 * 60 * 1000);
+          const monthlyReturn = investment.amount * (investment.returnPct / 100) / 12;
+          return monthlyReturn * monthsPassed;
+        }
+
+        async createTransaction(userId, amount, type, projectId = null, description = '') {
+          const transaction = {
+            id: Utils.uid('t_'),
+            userId,
+            amount,
+            type,
+            projectId,
+            description,
+            createdAt: Utils.now()
+          };
+
+          await this.db.put('transactions', transaction);
+          return transaction;
+        }
+
+        async getUserTransactions(userId) {
+          const transactions = await this.db.all('transactions');
+          return transactions
+            .filter(t => t.userId === userId)
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        }
+
+        async createNotification(userId, title, message) {
+          const notification = {
+            id: Utils.uid('n_'),
+            userId,
+            title,
+            message,
+            read: false,
+            createdAt: Utils.now()
+          };
+
+          await this.db.put('notifications', notification);
+          return notification;
+        }
+
+        async getUserNotifications(userId) {
+          const notifications = await this.db.all('notifications');
+          return notifications
+            .filter(n => n.userId === userId)
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        }
+      }
+
+      // ===== PAYMENT SERVICE =====
+      class PaymentService {
+        constructor(db, investmentService) {
+          this.db = db;
+          this.investmentService = investmentService;
+        }
+
+        getInstructions(amount) {
+          return `Please transfer ${Utils.money(amount)} via Mobile Money:\n\n📱 Phone: ${CONFIG.PAYMENT_PHONE}\n👤 Account: ${CONFIG.PAYMENT_ACCOUNT}\n\nAfter sending, enter the transaction reference. For support: ${CONFIG.SUPPORT_EMAIL}`;
+        }
+
+        async requestDeposit(userId, amount) {
+          const user = await this.db.get('users', userId);
+          if (!user) throw new Error('User not found');
+
+          const deposit = {
+            id: Utils.uid('d_'),
+            userId,
+            amount,
+            status: 'pending',
+            reference: '',
+            createdAt: Utils.now()
+          };
+
+          await this.db.put('settings', { key: `deposit_${deposit.id}`, value: deposit });
+          await this.investmentService.createNotification(userId, '⏳ Deposit pending', `Please send ${Utils.money(amount)} via Mobile Money`);
+
+          return deposit;
+        }
+
+        async confirmDeposit(userId, depositId, reference) {
+          const deposit = await this.db.get('settings', `deposit_${depositId}`);
+          if (!deposit || deposit.value.userId !== userId) throw new Error('Invalid deposit');
+
+          deposit.value.reference = reference;
+          deposit.value.status = 'verifying';
+          await this.db.put('settings', deposit);
+
+          // Simulate verification
+          setTimeout(async () => {
+            const success = Math.random() < 0.85;
+
+            if (success) {
+              const user = await this.db.get('users', userId);
+              user.wallet += deposit.value.amount;
+              await this.db.put('users', user);
+
+              deposit.value.status = 'completed';
+              await this.db.put('settings', deposit);
+
+              await this.investmentService.createTransaction(userId, deposit.value.amount, 'deposit', null, `Mobile Money deposit (Ref: ${reference})`);
+              await this.investmentService.createNotification(userId, '✅ Deposit confirmed', `${Utils.money(deposit.value.amount)} has been added to your wallet`);
+            } else {
+              deposit.value.status = 'failed';
+              await this.db.put('settings', deposit);
+              await this.investmentService.createNotification(userId, '❌ Deposit failed', 'Transaction could not be verified. Please try again or contact support.');
+            }
+          }, 2000 + Utils.random(0, 4000));
+        }
+
+        async requestWithdrawal(userId, amount) {
+          const user = await this.db.get('users', userId);
+          if (!user) throw new Error('User not found');
+          if (user.wallet < amount) throw new Error('Insufficient funds');
+
+          user.wallet -= amount;
+          await this.db.put('users', user);
+
+          const withdrawal = {
+            id: Utils.uid('w_'),
+            userId,
+            amount,
+            status: 'completed',
+            createdAt: Utils.now()
+          };
+
+          await this.db.put('settings', { key: `withdrawal_${withdrawal.id}`, value: withdrawal });
+          await this.investmentService.createTransaction(userId, -amount, 'withdrawal', null, `Withdrawal request`);
+          await this.investmentService.createNotification(userId, '✅ Withdrawal processed', `${Utils.money(amount)} has been withdrawn`);
+
+          return withdrawal;
+        }
+      }
+
+      // ===== UI CONTROLLER =====
+      class UIController {
+        constructor(db, auth, projectService, investmentService, paymentService) {
+          this.db = db;
+          this.auth = auth;
+          this.projectService = projectService;
+          this.investmentService = investmentService;
+          this.paymentService = paymentService;
+          this.currentUser = null;
+          this.init();
+        }
+
+        async init() {
+          this.setupEventListeners();
+          this.currentUser = await this.auth.getCurrentUser();
+          await this.render();
+        }
+
+        setupEventListeners() {
+          // Navigation
+          DOM.id('navHome').addEventListener('click', () => this.navigate('home'));
+          DOM.id('navMarket').addEventListener('click', () => this.navigate('market'));
+          DOM.id('navInvest').addEventListener('click', () => this.navigate('invest'));
+          DOM.id('navWallet').addEventListener('click', () => this.navigate('wallet'));
+          DOM.id('navMore').addEventListener('click', () => this.showMoreMenu());
+
+          // Hero buttons
+          DOM.id('btnLoadDemo').addEventListener('click', () => this.loadDemoData());
+          DOM.id('btnRegister').addEventListener('click', () => this.showRegisterModal());
+
+          // Wallet
+          DOM.id('btnDeposit').addEventListener('click', () => this.showDepositModal());
+          DOM.id('btnWithdraw').addEventListener('click', () => this.showWithdrawModal());
+
+          // Marketplace
+          DOM.id('searchInput').addEventListener('input', (e) => this.filterProjects(e.target.value));
+          DOM.id('filterSelect').addEventListener('change', (e) => this.sortProjects(e.target.value));
+
+          // Settings
+          DOM.id('btnSignOut').addEventListener('click', () => this.signOut());
+          DOM.id('btnEditProfile').addEventListener('click', () => this.showEditProfileModal());
+          DOM.id('btnClearNotifs').addEventListener('click', () => this.clearNotifications());
+          DOM.id('btnExportData').addEventListener('click', () => this.exportData());
+        }
+
+        navigate(section) {
+          // Update nav items
+          DOM.qa('.nav-item').forEach(item => item.classList.remove('active'));
+          const navMap = { home: 'navHome', market: 'navMarket', invest: 'navInvest', wallet: 'navWallet' };
+          if (navMap[section]) DOM.id(navMap[section]).classList.add('active');
+
+          // Scroll to section
+          const sectionMap = {
+            home: 'app',
+            market: 'marketplaceTitle',
+            invest: 'investmentsTitle',
+            wallet: 'walletTitle'
+          };
+          if (sectionMap[section]) {
+            DOM.id(sectionMap[section]).scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+
+        async render() {
+          this.renderUserStatus();
+          await this.renderStats();
+          await this.renderWallet();
+          await this.renderProjects();
+          await this.renderInvestments();
+          await this.renderTransactions();
+          await this.renderNotifications();
+          await this.renderSettings();
+        }
+
+        renderUserStatus() {
+          const status = DOM.id('userStatus');
+          if (this.currentUser) {
+            status.textContent = `👤 ${this.currentUser.fullName}`;
+            status.classList.add('premium');
+          } else {
+            status.textContent = '👋 Guest User';
+          }
+        }
+
+        async renderStats() {
+          const projects = await this.projectService.list({ active: true });
+          const allInvestments = await this.db.all('investments');
+          const totalInvested = allInvestments.reduce((sum, i) => sum + i.amount, 0);
+          const avgYield = projects.length ? (projects.reduce((sum, p) => sum + p.baseReturnPct, 0) / projects.length) : 0;
+
+          DOM.id('statProjects').textContent = projects.length;
+          DOM.id('statInvestors').textContent = new Set(allInvestments.map(i => i.userId)).size;
+          DOM.id('statYield').textContent = avgYield.toFixed(1);
+          DOM.id('statInvested').textContent = Utils.money(totalInvested);
+        }
+
+        async renderWallet() {
+          if (!this.currentUser) {
+            DOM.id('walletBalance').textContent = '₵0.00';
+            return;
+          }
+
+          DOM.id('walletBalance').textContent = Utils.money(this.currentUser.wallet);
+        }
+
+        async renderProjects() {
+          const projects = await this.projectService.list({ active: true });
+          const container = DOM.id('projectsList');
+          const count = DOM.id('projectCount');
+
+          count.textContent = projects.length;
+
+          if (projects.length === 0) {
+            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><h4 class="empty-state-title">No Projects</h4><p class="empty-state-text">Check back soon for new opportunities</p></div>';
+            return;
+          }
+
+          container.innerHTML = projects.map(p => this.createProjectCard(p)).join('');
+
+          // Add event listeners
+          projects.forEach(p => {
+            const card = DOM.q(`[data-project-id="${p.id}"]`);
+            if (card) {
+              const investBtn = DOM.q('[data-action="invest"]', card);
+              if (investBtn) {
+                investBtn.addEventListener('click', () => this.showInvestModal(p));
+              }
+            }
+          });
+        }
+
+        createProjectCard(project) {
+          const progress = (project.invested / project.target) * 100;
+          const daysLeft = Math.max(0, 30 - Math.floor((Date.now() - new Date(project.createdAt)) / (24 * 60 * 60 * 1000)));
+
+          return `
+            <div class="project-card" data-project-id="${project.id}">
+              <div class="project-header">
+                <div style="display: flex; gap: 12px; flex: 1;">
+                  <div class="project-icon">${project.icon}</div>
+                  <div class="project-info">
+                    <h4 class="project-name">${project.title}</h4>
+                    <p class="project-owner">${project.description.substring(0, 40)}</p>
+                  </div>
+                </div>
+                <div class="project-yield">
+                  <div class="project-yield-pct">${Utils.percent(project.baseReturnPct)}</div>
+                  <div class="project-yield-label">Annual Return</div>
+                </div>
+              </div>
+
+              <div class="project-progress">
+                <div class="project-progress-bar" style="width: ${progress}%"></div>
+              </div>
+
+              <div class="project-stats">
+                <div class="project-stat">
+                  <div class="project-stat-value">${Utils.money(project.invested)}</div>
+                  <div class="project-stat-label">Invested</div>
+                </div>
+                <div class="project-stat">
+                  <div class="project-stat-value">${Utils.money(project.target)}</div>
+                  <div class="project-stat-label">Target</div>
+                </div>
+                <div class="project-stat">
+                  <div class="project-stat-value">${daysLeft}</div>
+                  <div class="project-stat-label">Days Left</div>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn btn-primary btn-small" data-action="invest" style="width: 100%;">Invest Now</button>
+                <button class="btn btn-ghost btn-small" style="width: 100%;">Learn More</button>
+              </div>
+            </div>
+          `;
+        }
+
+        async renderInvestments() {
+          if (!this.currentUser) {
+            DOM.id('investmentsList').innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔒</div><h4 class="empty-state-title">Sign In Required</h4><p class="empty-state-text">Create an account to start investing</p></div>';
+            return;
+          }
+
+          const investments = await this.investmentService.getUserInvestments(this.currentUser.id);
+          const container = DOM.id('investmentsList');
+          const count = DOM.id('investmentCount');
+
+          count.textContent = investments.length;
+
+          if (investments.length === 0) {
+            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><h4 class="empty-state-title">No Investments Yet</h4><p class="empty-state-text">Start investing to build your portfolio</p></div>';
+            return;
+          }
+
+          const cards = await Promise.all(investments.map(async (inv) => {
+            const project = await this.db.get('projects', inv.projectId);
+            const returns = await this.investmentService.calculateReturns(inv);
+            return this.createInvestmentCard(inv, project, returns);
+          }));
+
+          container.innerHTML = cards.join('');
+        }
+
+        createInvestmentCard(investment, project, returns) {
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4 class="card-title">${project.title}</h4>
+                  <p class="card-subtitle">${Utils.date(investment.createdAt)}</p>
+                </div>
+                <span class="card-badge success">Active</span>
+              </div>
+              <div class="card-content">
+                <div class="card-row">
+                  <span class="card-label">Invested Amount</span>
+                  <span class="card-value">${Utils.money(investment.amount)}</span>
+                </div>
+                <div class="card-row">
+                  <span class="card-label">Expected Return (${investment.returnPct}%)</span>
+                  <span class="card-value text-success">${Utils.money(investment.amount * investment.returnPct / 100)}</span>
+                </div>
+                <div class="card-row">
+                  <span class="card-label">Current Returns</span>
+                  <span class="card-value text-success">${Utils.money(returns)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        async renderTransactions() {
+          if (!this.currentUser) return;
+
+          const transactions = await this.investmentService.getUserTransactions(this.currentUser.id);
+          const container = DOM.id('txList');
+
+          if (transactions.length === 0) {
+            container.innerHTML = '<p class="text-muted text-sm text-center mt-12">No transactions yet</p>';
+            return;
+          }
+
+          container.innerHTML = transactions.slice(0, 5).map(t => this.createTransactionItem(t)).join('');
+        }
+
+        createTransactionItem(tx) {
+          const icons = {
+            deposit: '💰',
+            withdrawal: '💸',
+            investment: '📈',
+            return: '💵'
+          };
+
+          const isPositive = tx.amount > 0;
+          const icon = icons[tx.type] || '📊';
+
+          return `
+            <div class="transaction">
+              <div class="transaction-left">
+                <div class="transaction-icon">${icon}</div>
+                <div class="transaction-details">
+                  <h4>${tx.type.charAt(0).toUpperCase() + tx.type.slice(1)}</h4>
+                  <p>${Utils.date(tx.createdAt)} • ${Utils.time(tx.createdAt)}</p>
+                </div>
+              </div>
+              <div class="transaction-amount ${isPositive ? 'positive' : 'negative'}">
+                ${isPositive ? '+' : '-'}${Utils.money(Math.abs(tx.amount))}
+              </div>
+            </div>
+          `;
+        }
+
+        async renderNotifications() {
+          if (!this.currentUser) {
+            DOM.id('notificationsList').innerHTML = '<p class="text-muted text-sm text-center">Sign in to receive notifications</p>';
+            return;
+          }
+
+          const notifications = await this.investmentService.getUserNotifications(this.currentUser.id);
+          const container = DOM.id('notificationsList');
+          const count = DOM.id('notifCount');
+
+          count.textContent = notifications.length;
+
+          if (notifications.length === 0) {
+            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✨</div><p class="empty-state-text">All caught up!</p></div>';
+            return;
+          }
+
+          container.innerHTML = notifications.slice(0, 8).map(n => this.createNotificationItem(n)).join('');
+        }
+
+        createNotificationItem(notif) {
+          const iconMap = {
+            '✅': 'success',
+            '❌': 'error',
+            '⏳': 'warning',
+            '📊': 'info'
+          };
+
+          const type = Object.keys(iconMap).find(icon => notif.title.startsWith(icon)) ? iconMap[Object.keys(iconMap).find(icon => notif.title.startsWith(icon))] : 'info';
+
+          return `
+            <div class="notification ${type}">
+              <div class="notification-icon">${notif.title.split(' ')[0]}</div>
+              <div class="notification-content">
+                <h4 class="notification-title">${notif.title}</h4>
+                <p class="notification-message">${notif.message}</p>
+                <div class="notification-time">${Utils.date(notif.createdAt)} ${Utils.time(notif.createdAt)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        async renderSettings() {
+          if (!this.currentUser) {
+            DOM.id('accountEmail').value = '';
+            DOM.id('accountRole').value = 'Guest';
+            return;
+          }
+
+          DOM.id('accountEmail').value = this.currentUser.email;
+          DOM.id('accountRole').value = this.currentUser.role.charAt(0).toUpperCase() + this.currentUser.role.slice(1);
+        }
+
+        filterProjects(query) {
+          // Implement real-time search
+          this.renderProjects();
+        }
+
+        sortProjects(filter) {
+          this.renderProjects();
+        }
+
+        async loadDemoData() {
+          try {
+            // Clear existing data
+            await this.db.clear('projects');
+            await this.db.clear('investments');
+            await this.db.clear('transactions');
+            await this.db.clear('notifications');
+
+            // Create demo projects
+            const demoProjects = [
+              {
+                title: 'Premium Groundnut Farm - Zone A',
+                description: 'Large-scale groundnut cultivation with modern irrigation',
+                icon: '🥜',
+                category: 'groundnut',
+                target: 100000,
+                invested: 65000,
+                baseReturnPct: 15,
+                minInvestment: 500,
+                duration: 12,
+                featured: true
+              },
+              {
+                title: 'Poultry Production Complex',
+                description: 'Modern broiler and layer chicken farming facility',
+                icon: '🐔',
+                category: 'poultry',
+                target: 80000,
+                invested: 48000,
+                baseReturnPct: 18,
+                minInvestment: 250,
+                duration: 12,
+                featured: true
+              },
+              {
+                title: 'Organic Groundnut Farming',
+                description: 'Sustainable organic groundnut production',
+                icon: '🌱',
+                category: 'groundnut',
+                target: 50000,
+                invested: 25000,
+                baseReturnPct: 12,
+                minInvestment: 100,
+                duration: 12,
+                featured: false
+              },
+              {
+                title: 'Premium Layer Farm',
+                description: 'High-yield egg production facility',
+                icon: '🥚',
+                category: 'poultry',
+                target: 60000,
+                invested: 32000,
+                baseReturnPct: 14,
+                minInvestment: 200,
+                duration: 12,
+                featured: false
+              },
+              {
+                title: 'Integrated Agro Processing',
+                description: 'Groundnut processing and packaging facility',
+                icon: '🏭',
+                category: 'processing',
+                target: 150000,
+                invested: 95000,
+                baseReturnPct: 20,
+                minInvestment: 1000,
+                duration: 24,
+                featured: true
+              }
+            ];
+
+            let demoUserId = Utils.uid('u_');
+
+            for (const proj of demoProjects) {
+              await this.projectService.create({ ...proj, ownerId: demoUserId });
+            }
+
+            // Auto-verify and sign in as demo user
+            try {
+              const user = await this.auth.register('demo@poultrycloud.com', 'demo123456', 'Demo User');
+              await this.auth.verify(user.email);
+              user.wallet = 50000;
+              await this.db.put('users', user);
+              const session = await this.auth.signin(user.email, 'demo123456');
+              this.currentUser = await this.auth.getCurrentUser();
+            } catch (e) {
+              // User exists, just sign in
+              const session = await this.auth.signin('demo@poultrycloud.com', 'demo123456');
+              this.currentUser = await this.auth.getCurrentUser();
+            }
+
+            this.showToast('✅ Demo data loaded successfully!');
+            await this.render();
+          } catch (err) {
+            this.showToast('❌ Failed to load demo data: ' + err.message);
+          }
+        }
+
+        async showRegisterModal() {
+          const modal = this.createModal('Create Account', `
+            <div class="form-group">
+              <label for="regEmail">Email Address</label>
+              <input type="email" id="regEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="regName">Full Name</label>
+              <input type="text" id="regName" placeholder="Your Full Name" required>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" placeholder="Strong password" required>
+              <p class="help-text">At least 8 characters</p>
+            </div>
+            <div class="form-group">
+              <label for="regPassword2">Confirm Password</label>
+              <input type="password" id="regPassword2" placeholder="Confirm password" required>
+            </div>
+          `, [
+            { text: 'Cancel', class: 'btn-ghost', action: () => this.closeModal() },
+            { text: 'Register', class: 'btn-primary', action: async () => {
+              const email = DOM.id('regEmail').value;
+              const name = DOM.id('regName').value;
+              const pwd = DOM.id('regPassword').value;
+              const pwd2 = DOM.id('regPassword2').value;
+
+              if (!email || !name || !pwd) {
+                this.showToast('❌ Please fill all fields');
+                return;
+              }
+
+              if (pwd !== pwd2) {
+                this.showToast('❌ Passwords do not match');
+                return;
+              }
+
+              if (pwd.length < 8) {
+                this.showToast('❌ Password must be at least 8 characters');
+                return;
+              }
+
+              try {
+                const user = await this.auth.register(email, pwd, name);
+                await this.auth.verify(email);
+                const session = await this.auth.signin(email, pwd);
+                this.currentUser = await this.auth.getCurrentUser();
+                this.closeModal();
+                this.showToast('✅ Account created successfully!');
+                await this.render();
+              } catch (err) {
+                this.showToast('❌ ' + err.message);
+              }
+            }}
+          ]);
+        }
+
+        async showDepositModal() {
+          if (!this.currentUser) {
+            this.showToast('❌ Please sign in first');
+            return;
+          }
+
+          const modal = this.createModal('Deposit Funds', `
+            <div class="form-group">
+              <label for="depositAmount">Amount to Deposit</label>
+              <input type="number" id="depositAmount" placeholder="100" min="10" step="10" required>
+              <p class="help-text">Minimum: ₵10.00</p>
+            </div>
+            <div class="alert alert-info">
+              <strong>Mobile Money Instructions:</strong><br><br>
+              You will be provided with Mobile Money transfer details. After sending the payment, enter the transaction reference to confirm your deposit.
+            </div>
+          `, [
+            { text: 'Cancel', class: 'btn-ghost', action: () => this.closeModal() },
+            { text: 'Continue', class: 'btn-primary', action: async () => {
+              const amount = Number(DOM.id('depositAmount').value);
+
+              if (!amount || amount < 10) {
+                this.showToast('❌ Invalid amount');
+                return;
+              }
+
+              try {
+                await this.paymentService.requestDeposit(this.currentUser.id, amount);
+
+                const instructions = this.paymentService.getInstructions(amount);
+                this.showInstructionsModal('Payment Instructions', instructions, async () => {
+                  const reference = prompt('Enter transaction reference:');
+                  if (reference) {
+                    try {
+                      await this.paymentService.confirmDeposit(this.currentUser.id, Utils.uid('d_'), reference);
+                      this.currentUser = await this.auth.getCurrentUser();
+                      await this.render();
+                    } catch (err) {
+                      this.showToast('❌ ' + err.message);
+                    }
+                  }
+                });
+              } catch (err) {
+                this.showToast('❌ ' + err.message);
+              }
+            }}
+          ]);
+        }
+
+        async showWithdrawModal() {
+          if (!this.currentUser) {
+            this.showToast('❌ Please sign in first');
+            return;
+          }
+
+          const modal = this.createModal('Withdraw Funds', `
+            <div class="form-group">
+              <label for="withdrawAmount">Amount to Withdraw</label>
+              <input type="number" id="withdrawAmount" placeholder="100" min="10" step="10" required>
+              <p class="help-text">Available: ${Utils.money(this.currentUser.wallet)}</p>
+            </div>
+          `, [
+            { text: 'Cancel', class: 'btn-ghost', action: () => this.closeModal() },
+            { text: 'Withdraw', class: 'btn-danger', action: async () => {
+              const amount = Number(DOM.id('withdrawAmount').value);
+
+              if (!amount || amount < 10 || amount > this.currentUser.wallet) {
+                this.showToast('❌ Invalid amount');
+                return;
+              }
+
+              try {
+                await this.paymentService.requestWithdrawal(this.currentUser.id, amount);
+                this.currentUser = await this.auth.getCurrentUser();
+                await this.render();
+                this.closeModal();
+                this.showToast('✅ Withdrawal processed!');
+              } catch (err) {
+                this.showToast('❌ ' + err.message);
+              }
+            }}
+          ]);
+        }
+
+        async showInvestModal(project) {
+          if (!this.currentUser) {
+            this.showToast('❌ Please sign in first');
+            return;
+          }
+
+          const modal = this.createModal('Invest in ' + project.title, `
+            <div class="alert alert-info">
+              <strong>${project.title}</strong><br>
+              Expected Annual Return: <strong>${Utils.percent(project.baseReturnPct)}</strong>
+            </div>
+            <div class="form-group">
+              <label for="investAmount">Investment Amount</label>
+              <input type="number" id="investAmount" placeholder="${project.minInvestment}" min="${project.minInvestment}" step="100" required>
+              <p class="help-text">Minimum: ${Utils.money(project.minInvestment)} | Available: ${Utils.money(this.currentUser.wallet)}</p>
+            </div>
+          `, [
+            { text: 'Cancel', class: 'btn-ghost', action: () => this.closeModal() },
+            { text: 'Invest Now', class: 'btn-success', action: async () => {
+              const amount = Number(DOM.id('investAmount').value);
+
+              if (!amount || amount < project.minInvestment) {
+                this.showToast('❌ Invalid amount');
+                return;
+              }
+
+              try {
+                await this.investmentService.invest(this.currentUser.id, project.id, amount);
+                this.currentUser = await this.auth.getCurrentUser();
+                await this.render();
+                this.closeModal();
+                this.showToast('✅ Investment successful!');
+              } catch (err) {
+                this.showToast('❌ ' + err.message);
+              }
+            }}
+          ]);
+        }
+
+        async showEditProfileModal() {
+          if (!this.currentUser) return;
+
+          this.createModal('Edit Profile', `
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input type="text" id="editName" value="${this.currentUser.fullName}" required>
+            </div>
+            <div class="form-group">
+              <label for="editEmail">Email</label>
+              <input type="email" id="editEmail" value="${this.currentUser.email}" disabled>
+              <p class="help-text">Email cannot be changed</p>
+            </div>
+          `, [
+            { text: 'Cancel', class: 'btn-ghost', action: () => this.closeModal() },
+            { text: 'Save', class: 'btn-primary', action: async () => {
+              const name = DOM.id('editName').value;
+              if (!name) {
+                this.showToast('❌ Name is required');
+                return;
+              }
+              this.currentUser.fullName = name;
+              await this.db.put('users', this.currentUser);
+              this.closeModal();
+              this.showToast('✅ Profile updated!');
+              await this.render();
+            }}
+          ]);
+        }
+
+        async clearNotifications() {
+          if (!this.currentUser) return;
+          const notifications = await this.investmentService.getUserNotifications(this.currentUser.id);
+          for (const notif of notifications) {
+            await this.db.remove('notifications', notif.id);
+          }
+          await this.render();
+          this.showToast('✅ Notifications cleared');
+        }
+
+        async exportData() {
+          if (!this.currentUser) {
+            this.showToast('❌ Please sign in first');
+            return;
+          }
+
+          const investments = await this.investmentService.getUserInvestments(this.currentUser.id);
+          const transactions = await this.investmentService.getUserTransactions(this.currentUser.id);
+
+          const data = {
+            user: {
+              email: this.currentUser.email,
+              name: this.currentUser.fullName,
+              wallet: this.currentUser.wallet,
+              createdAt: this.currentUser.createdAt
+            },
+            investments: investments.map(i => ({
+              amount: i.amount,
+              returnPct: i.returnPct,
+              createdAt: i.createdAt
+            })),
+            transactions: transactions.map(t => ({
+              amount: t.amount,
+              type: t.type,
+              createdAt: t.createdAt,
+              description: t.description
+            }))
+          };
+
+          const json = JSON.stringify(data, null, 2);
+          const blob = new Blob([json], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `poultrycloud-export-${Utils.now().split('T')[0]}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+
+          this.showToast('✅ Data exported successfully!');
+        }
+
+        async signOut() {
+          if (confirm('Are you sure you want to sign out?')) {
+            await this.auth.signout();
+            this.currentUser = null;
+            await this.render();
+            this.showToast('👋 Signed out successfully');
+          }
+        }
+
+        showMoreMenu() {
+          // Implement more menu if needed
+          this.showToast('📱 More features coming soon!');
+        }
+
+        createModal(title, content, buttons = []) {
+          const modal = DOM.id('modal');
+          modal.innerHTML = `
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3 class="modal-title">${title}</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+              </div>
+              <div class="modal-body">
+                ${content}
+              </div>
+              <div class="modal-footer">
+                ${buttons.map((btn, i) => `
+                  <button class="btn ${btn.class} btn-small" id="modalBtn${i}" style="width: 100%;">
+                    ${btn.text}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+
+          DOM.id('modalClose').addEventListener('click', () => this.closeModal());
+
+          buttons.forEach((btn, i) => {
+            const btnEl = DOM.id(`modalBtn${i}`);
+            if (btnEl) btnEl.addEventListener('click', btn.action);
+          });
+
+          return modal;
+        }
+
+        showInstructionsModal(title, instructions, onClose) {
+          const modal = DOM.id('modal');
+          modal.innerHTML = `
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3 class="modal-title">${title}</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+              </div>
+              <div class="modal-body">
+                <div class="alert alert-warning" style="white-space: pre-wrap; font-family: monospace; font-size: 12px;">
+                  ${instructions}
+                </div>
+                <p class="text-muted text-sm text-center">Copy the details and send via your Mobile Money app</p>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-ghost btn-small" id="modalCancel" style="width: 100%;">Cancel</button>
+                <button class="btn btn-primary btn-small" id="modalConfirm" style="width: 100%;">Continue</button>
+              </div>
+            </div>
+          `;
+
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+
+          DOM.id('modalClose').addEventListener('click', () => this.closeModal());
+          DOM.id('modalCancel').addEventListener('click', () => this.closeModal());
+          DOM.id('modalConfirm').addEventListener('click', () => {
+            onClose();
+            this.closeModal();
+          });
+        }
+
+        closeModal() {
+          const modal = DOM.id('modal');
+          modal.classList.remove('active');
+          modal.setAttribute('aria-hidden', 'true');
+          modal.innerHTML = '';
+        }
+
+        showToast(message) {
+          const toast = DOM.create('div');
+          toast.style.cssText = `
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 10000;
+            max-width: 90%;
+            word-wrap: break-word;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+          `;
+          toast.textContent = message;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 3000);
+        }
+      }
+
+      // ===== INITIALIZE APP =====
+      window.addEventListener('DOMContentLoaded', async () => {
+        const db = new Database();
+        const auth = new Auth(db);
+        const projectService = new ProjectService(db);
+        const investmentService = new InvestmentService(db, projectService);
+        const paymentService = new PaymentService(db, investmentService);
+        const ui = new UIController(db, auth, projectService, investmentService, paymentService);
+      });
+
+    })();
+  </script>
+</body>
+</html>
